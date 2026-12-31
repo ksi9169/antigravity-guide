@@ -3,7 +3,7 @@
 ## 1. 프로젝트 개요 및 배포 환경
 - **프로젝트명**: `안티그래비티 실전 노트` (`antigravity-guide`) — 실사진 캡처와 핵심 노하우로 바로 따라 하는 안티그래비티 코딩 가이드
 - **배포 도메인 (Cloudflare Workers)**: `https://antigravity-guide.h1s.workers.dev`
-- **GitHub 원격 저장소**: `https://github.com/ksi9169/antigravity-guide` (생성 전, 승인 시 `gh repo create`)
+- **GitHub 원격 저장소**: `https://github.com/ksi9169/antigravity-guide`
 - **기술 스택**: 바닐라 HTML/CSS/JS (외부 런타임 의존성 0개 · 유형 A) + Cloudflare Workers 정적 에셋
 
 ## 2. 최근 완료된 작업 내역
@@ -19,7 +19,7 @@
 - `captures/README.md` 체크리스트에 따라 안티그래비티 실제 화면 10장(`captures/01-*.png` ~ `10-*.png`) 촬영 후 배치
 - 각 실사진 배치 후 번호 핀 좌표(`src/app/020-guide-data.js`의 `hotspots[].x/y`)를 실제 사진 위치에 맞게 미세 조정
 - 모바일(`360px`) 및 PC 실브라우저에서 실사진·라이트박스·다크 모드 눈으로 최종 확인
-- 원격 GitHub 저장소 생성(`gh repo create`) 및 Cloudflare Workers 배포(`wrangler deploy`)
+- **다음 작업**: `captures/README.md`에 맞춰 실사진 10장(`captures/01-*.png` ~ `10-*.png`) 촬영·배치 후 `npx wrangler deploy` 및 `git push`로 반영
 
 ## 5. 코드 지도 및 작업 규칙
 - **코드 지도**: `npm run codemap`으로 자동 생성되는 [docs/CODEMAP.md](docs/CODEMAP.md) 참조.
