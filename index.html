@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>안티그래비티 실전 노트</title>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var url = location.href;
+      if (/KAKAOTALK/i.test(ua)) {
+        location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+        if (/Android/i.test(ua)) {
+          setTimeout(function () {
+            location.href = 'kakaotalk://inappbrowser/close';
+          }, 600);
+        }
+        return;
+      }
+      if (/Android/i.test(ua) && /(NAVER|Line|Instagram|FBAN|FBAV)/i.test(ua)) {
+        location.href = 'intent://' + url.replace(/^https?:\/\//i, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      }
+    })();
+  </script>
+  <meta name="description" content="실사진 캡처와 핵심 노하우로 바로 따라 하는 안티그래비티 코딩 가이드" />
+  <meta name="theme-color" content="#2563EB" id="meta-theme-color" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('agy_guide_theme');
+        if (saved === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', '#0A0C10');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="안티그래비티 실전 노트" />
+  <meta property="og:description" content="실사진 캡처와 핵심 노하우로 바로 따라 하는 안티그래비티 코딩 가이드" />
+  <meta property="og:image" content="og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="안티그래비티 실전 노트" />
+  <meta name="twitter:description" content="실사진 캡처와 핵심 노하우로 바로 따라 하는 안티그래비티 코딩 가이드" />
+  <meta name="twitter:image" content="og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="styles.css?v=0.1.0" />
+</head>
+<body>
+  <main id="app"></main>
+  <script src="app.js?v=0.1.0"></script>
+</body>
+</html>
